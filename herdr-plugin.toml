@@ -1,0 +1,25 @@
+id = "herdr-sessionizer"
+name = "Sessionizer"
+version = "0.1.0"
+min_herdr_version = "0.9.5"
+description = "Fuzzy-find a project folder and open it as a workspace, like tmux-sessionizer"
+platforms = ["linux", "macos"]
+
+# Downloads this version's prebuilt binary into bin/, or builds it with cargo.
+[[build]]
+command = ["sh", "scripts/install.sh"]
+
+[[actions]]
+id = "open"
+title = "Open sessionizer"
+description = "Pick a folder to open or focus its workspace"
+contexts = ["global"]
+command = ["bin/herdr-sessionizer", "--open"]
+
+[[panes]]
+id = "picker"
+title = "Sessionizer"
+placement = "popup"
+width = "70%"
+height = "60%"
+command = ["bin/herdr-sessionizer"]
