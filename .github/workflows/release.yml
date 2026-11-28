@@ -73,6 +73,9 @@ jobs:
   publish:
     name: Attach to release
     needs: build
+    # Without this, a workflow_dispatch run skips the job (versions is skipped upstream)
+    # and the checksum step is never exercised before a real release.
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v8
