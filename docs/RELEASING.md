@@ -60,3 +60,11 @@ guarded by `startsWith(github.ref, 'refs/tags/')`. Both halves matter:
   the builds succeed, the upload step is skipped, and the run still reports success.
 
 Neither failure announces itself. Check the asset list after every release.
+
+The second one is also the dry run: before tagging, run the workflow by hand to build
+every target and the checksums without publishing anything:
+
+```sh
+gh workflow run release.yml --ref main
+gh run watch
+```
