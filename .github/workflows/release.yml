@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     if: startsWith(github.ref, 'refs/tags/')
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Tag matches herdr-plugin.toml and Cargo.toml
         run: |
           grab() { sed -n 's/^version[[:space:]]*=[[:space:]]*"\([^"]*\)".*/\1/p' "$1" | head -n 1; }
@@ -53,7 +53,7 @@ jobs:
             runner: macos-latest
             asset: herdr-sessionizer-macos-aarch64
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Install ${{ matrix.target }}
         run: rustup target add ${{ matrix.target }}
       - name: Test
@@ -64,7 +64,7 @@ jobs:
         run: |
           mkdir -p dist
           cp target/${{ matrix.target }}/release/herdr-sessionizer dist/${{ matrix.asset }}
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.asset }}
           path: dist/${{ matrix.asset }}
@@ -75,7 +75,7 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           path: dist
           merge-multiple: true
@@ -86,7 +86,7 @@ jobs:
           cat SHA256SUMS
           test "$(wc -l < SHA256SUMS)" -eq 4
       - name: Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         if: startsWith(github.ref, 'refs/tags/')
         with:
           files: dist/*
