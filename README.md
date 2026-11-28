@@ -1,5 +1,7 @@
 # herdr-sessionizer
 
+![showcase](https://github.com/user-attachments/assets/a7e8a39e-541c-4e9b-b15a-2aa8211884f8)
+
 This plugin is based on ThePrimeagen's tmux sessionizer [script](https://github.com/ThePrimeagen/.dotfiles/blob/master/bin/.local/scripts/tmux-sessionizer), and is the [herdr](https://herdr.dev) version of [zellij-sessionizer](https://github.com/laperlej/zellij-sessionizer).
 
 The idea is to provide a list of directories that contain your projects/repos. When open, the plugin will display a list of all the subdirectories (1 deep) for selection.
