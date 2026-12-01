@@ -8,7 +8,7 @@ The idea is to provide a list of directories that contain your projects/repos. W
 
 When a directory is selected, a new workspace will be created with its name and cwd set to the directory.
 
-If the workspace already exists, it will focus it instead.
+If the workspace already exists, it will focus it instead. Either way, every client attached to the herdr session switches to it, not only the one you are in, because that is what herdr does when a plugin switches.
 
 The search is done over a single combined flat list, so there is no need to navigate the file system.
 
@@ -97,10 +97,6 @@ root = { command = "npm run dev" }
 ```
 
 **IMPORTANT:** a folder layout runs its commands as soon as you open the folder. Only turn `folder_layouts` on if you trust every folder under your `root_dirs`.
-
-## Known limitations
-
-- herdr moves every attached client when a plugin switches workspaces. With two clients attached to the same session, both switch to the folder you picked.
 
 ## Contributing
 
